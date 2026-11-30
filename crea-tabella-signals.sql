@@ -14,6 +14,7 @@ BEGIN
     CREATE TABLE [bot1].[bot1_signals] (
         [Id]                 bigint IDENTITY(1,1) NOT NULL,
         [Symbol]             nvarchar(50)    NOT NULL,
+        [NomeTitolo]       nvarchar(200)   NULL,
         [Strategy]           nvarchar(200)   NULL,   -- StrategyName
         [Signal]             nvarchar(200)   NULL,   -- testo del segnale, es. BUY - EMA Ribbon Bullish
         [IsLong]             bit             NOT NULL,

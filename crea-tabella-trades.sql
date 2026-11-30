@@ -13,6 +13,7 @@ BEGIN
     CREATE TABLE [bot1].[bot1_trades] (
         [Id]               nvarchar(36)    NOT NULL,
         [Symbol]           nvarchar(50)    NULL,
+        [NomeTitolo]       nvarchar(200)   NULL,
         [OpenTime]         datetime2       NOT NULL,
         [CloseTime]        datetime2       NULL,
         [EntryPrice]       decimal(38, 18) NOT NULL,
