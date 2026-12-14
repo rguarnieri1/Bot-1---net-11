@@ -36,7 +36,8 @@ public enum RejectionReason
     MaxConcurrentTrades,
     ProfitBelowCommissions,
     RiskRewardTooLow,
-    StopLossError
+    StopLossError,
+    Sideways
 }
 
 public class AnalysisResult

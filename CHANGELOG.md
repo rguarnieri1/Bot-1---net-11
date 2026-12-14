@@ -1,5 +1,13 @@
 # Changelog - Bot Cripto
 
+## 2026-12-14 - Nuovi parametri della strategia (paper trading)
+
+- Filtro laterale calcolato sulla singola moneta (non più su BTC): almeno 7% dalla propria EMA20
+- EMA ribbon 8, 21, 34, 55 (prima 2, 3, 10, 30); regime BTC su EMA100 (prima EMA20)
+- Stop 8% oltre EMA34/estremo della candela (prima 1,5%); take profit 7 volte il rischio (prima 2)
+- Rimossi i filtri su volume, forza del corpo, prezzo vs seconda EMA, RSI e breakout
+- Backtest a 8 anni: migliore P&L tra 60.000 combinazioni, ma scelto a posteriori, con cali forti e anni in perdita (2022, 2025, 2026)
+
 ## [1.0.0] - 2026-08-31
 
 ### ✨ Features

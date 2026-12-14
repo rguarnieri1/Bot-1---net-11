@@ -99,8 +99,8 @@ async Task RunLiveAsync()
 
     Console.WriteLine("Strategia Principale Attiva:");
     Console.WriteLine("  ⭐ EMA Ribbon Trend Following + Candle Confirmation");
-    Console.WriteLine($"     • Configurazione: EMA 2, 3, 10, 30 su candele {Timeframe}");
-    Console.WriteLine("     • Filtri: Volume, Candle Body, RSI, Breakout Confirmation, Regime BTC");
+    Console.WriteLine($"     • Configurazione: EMA 8, 21, 34, 55 su candele {Timeframe}");
+    Console.WriteLine("     • Filtri: direzione candela, Regime BTC (EMA100), moneta non laterale (7% dalla EMA20), stop 8%");
     Console.WriteLine("     • Modalità: paper trading (segnali e trade simulati, nessun ordine reale)");
     Console.WriteLine("\nImpostazioni:");
     Console.WriteLine("  • Capitale investibile: illimitato");

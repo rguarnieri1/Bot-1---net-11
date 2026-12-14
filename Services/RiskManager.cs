@@ -67,6 +67,14 @@ public class RiskManager
         var profitPerUnit = riskPerUnit * _minRewardRatio;
         var targetPrice = isLong ? entryPrice + profitPerUnit : entryPrice - profitPerUnit;
 
+        // Con un R:R alto il target di uno short può finire sotto zero: non sarebbe mai raggiungibile
+        if (targetPrice <= 0)
+        {
+            result.Reason = "Target price below zero";
+            result.Rejection = RejectionReason.StopLossError;
+            return result;
+        }
+
         // 4️⃣ Verifica che il profitto atteso copra commissioni
         var expectedProfit = positionSize * profitPerUnit;
         var commissionsOnTrade = entryPrice * positionSize * (_buyCommissionPercent + _sellCommissionPercent) / 100; // un acquisto + una vendita

@@ -181,7 +181,6 @@ public class BotSchedulerService
             {
                 // Regime di mercato BTC sulla candela appena chiusa (filtro direzionale della strategia)
                 var btcBullish = EmaRibbonTrendFollowingStrategy.IsBtcBullish(btcClosed);
-                var btcTrending = EmaRibbonTrendFollowingStrategy.IsBtcTrending(btcClosed);
                 Console.WriteLine($"🕯️  Candela {_timeframe} chiusa alle {lastCloseEnd:yyyy-MM-dd HH:mm} UTC: ricerca segnali");
                 Console.WriteLine($"₿ Regime BTC: {(btcBullish == null ? "sconosciuto (nessun segnale)" : btcBullish.Value ? "rialzista (solo long)" : "ribassista (solo short)")}");
                 cycle.BtcRegime = btcBullish == null ? "Sconosciuto" : btcBullish.Value ? "Rialzista" : "Ribassista";
@@ -231,7 +230,7 @@ public class BotSchedulerService
                         }
 
                         // ✅ STRATEGIA PRINCIPALE: EMA Ribbon Trend Following + Candle Confirmation
-                        var emaRibbonResult = _emaRibbonStrategy.Analyze(crypto.Symbol, candles, btcBullish, btcTrending);
+                        var emaRibbonResult = _emaRibbonStrategy.Analyze(crypto.Symbol, candles, btcBullish);
 
                         if (emaRibbonResult.IsSignal)
                             candidates.Add((crypto, emaRibbonResult, candles));
@@ -424,7 +423,7 @@ public class BotSchedulerService
     private static string RejectionLabel(RejectionReason reason) => reason switch
     {
         RejectionReason.InsufficientData => "Strategia: dati insufficienti per il calcolo",
-        RejectionReason.TrendNotAligned => "Strategia: trend non allineato (EMA5/10/20/30)",
+        RejectionReason.TrendNotAligned => "Strategia: trend non allineato (EMA8/21/34/55)",
         RejectionReason.NoVolumeData => "Strategia: volume assente",
         RejectionReason.VolumeInsufficient => "Strategia: volume insufficiente",
         RejectionReason.CandleNotStrong => "Strategia: candela non abbastanza forte",
@@ -436,6 +435,7 @@ public class BotSchedulerService
         RejectionReason.ProfitBelowCommissions => "Risk Manager: profitto non copre commissioni",
         RejectionReason.RiskRewardTooLow => "Risk Manager: rapporto rischio/rendimento insufficiente",
         RejectionReason.StopLossError => "Risk Manager: errore calcolo stop loss",
+        RejectionReason.Sideways => "Strategia: moneta laterale (entro il 7% dalla EMA20)",
         _ => "Scarto non classificato"
     };
 
